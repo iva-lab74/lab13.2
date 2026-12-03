@@ -4,12 +4,12 @@ require('dotenv').config();
 
 const express = require('express');
 //our exported function
-const connectDB = require('./db/connction');
+const connectDB = require('./db/connection');
 //router
 const bookRoutes = require('./routes/Routes');
 
 const app = express();
-const POST = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
