@@ -3,10 +3,24 @@
  const Book = require('../models/Books');
  
 
- //post
+ //post, sends bad request 
 
  router.post('/', async (req, res) => {
     try {
-        const book = await 
+        const book = await Book.create(req.body);
+        res.status(201).json(book);
+    } catch (error) {
+        res.status(400).json({error: err.message});
     }
- }
+ });
+
+ //reading request, 500 for server error , 
+
+ router.get('/', async (req, res) => {
+    try {
+        const books = await Book.find();
+        res.status(200).json(books);
+    } catch (error) {
+        res.status(500).json({error: err.message});
+    }
+ });
